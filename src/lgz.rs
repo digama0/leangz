@@ -91,7 +91,7 @@ impl LeanVersion {
       };
       Some(RegularLeanVersion { major: 4, minor, patch, rc_m1: rc.wrapping_sub(1) })
     })()
-    .map_or_else(|| LeanVersion::Unknown(*lean_version), LeanVersion::Regular)
+    .map_or(LeanVersion::Unknown(*lean_version), LeanVersion::Regular)
   }
 
   fn encode(major: u8, minor: u8, patch: u8, rc_m1: u8) -> String {
